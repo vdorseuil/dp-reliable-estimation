@@ -1,6 +1,10 @@
 # Reliable Estimation of Differential Privacy under Selection Bias
 
-Code for the paper, anonymized for review.
+**Valentin Dorseuil, Meenatchi Sundaram Muthu Selva Annamalai, Jamal Atif, Olivier Cappé, Nicolas Papernot**
+
+*IEEE Conference on Secure and Trustworthy Machine Learning (SaTML), 2027* | [Paper](https://arxiv.org/abs/2610.27021)
+
+This is the official code for the paper.
 
 The repository has three parts: a simulation that measures the coverage of several estimators on a mechanism whose true parameter is known, the re-run of six published audits, which saves their attack scores, and the re-estimation of their lower bounds on these scores with corrected estimators.
 
@@ -33,9 +37,9 @@ This script simulates the Gaussian mechanism and computes the coverage of differ
 | `holdout` | chosen on one half of the scores, bound computed on the other half | yes |
 | `k_fold` | chosen on one fold, bound on the K − 1 others, best fold kept at level γ / K | yes |
 
-Two CSV files are written. `Theoretical_coverage_distribution.csv` has one row per ($n, \mu, \gamma$, family, trial)$ and one colum per estimator with its bound, to plot their distributions. `Theoretical_coverage.csv` aggregates them into the overage (fraction of the bounds below the true value), mean and standard deviation of each estimator in each cell. The script also computes the coverage and statistics of the same Gaussian distribution but with $(\varepsilon, \delta)$ family.
+Two CSV files are written. `Theoretical_coverage_distribution.csv` has one row per ($n, \mu, \gamma$, family, trial) and one column per estimator with its bound, to plot their distributions. `Theoretical_coverage.csv` aggregates them into the coverage (fraction of the bounds below the true value), mean and standard deviation of each estimator in each cell. The script also computes the coverage and statistics of the same Gaussian distribution but with the $(\varepsilon, \delta)$ family.
 The simulation runs on CPU, the cells in parallel.
-To be fast to run the script is implemented with `N_TRIALS = 100`, while the results were reported for `N_TRIALS = 10000` in the paper.
+To be fast to run, the script is implemented with `N_TRIALS = 100`, while the results were reported for `N_TRIALS = 10000` in the paper.
 
 ## 2. Re-run of the published audits
 ```bash 
@@ -55,7 +59,7 @@ The datasets are automatically downloaded in a `data` folder.
 
 ### Score files
 One parquet file is generated per setting (a privacy level and, where relevant, a number of copies, an initialization or a run),
-with one row per observation. The columns described in `src/selection_bias/utils/score_formats.py`.
+with one row per observation. The columns are described in `src/selection_bias/utils/score_formats.py`.
 
 The one-run scripts also write one CSV file per run in `results/experiments/lower_bounds/one_run_audits/`.
 
@@ -73,12 +77,28 @@ Jobs on different settings can therefore run in parallel, and a stopped job is r
 same arguments. A file is written only when its setting is complete, so a setting interrupted midway is recomputed
 from scratch.
 
-## 3. Lower bounds on the saved scores, and the table
+## 3. Lower bounds on the saved scores and tables
 ```bash
     python -m selection_bias.compute_bounds              # ->  results/experiments/lower_bounds/bounds.csv
 ```
 `compute_bounds` runs every estimator of the table above on every saved audit, at the confidence level of the paper
-and for both families ($\varepsilon$ at $\delta$, and $\mu$). `bounds.csv` has one row per (paper, setting, repetition, family) with the
-true value, the paper's own bound and one column per estimator. The one-run audits are skipped, their bounds being in
-`one_run_audits/`.
+and for both families ($\varepsilon$ at $\delta$, and $\mu$). `bounds.csv` has one row per (paper, setting, repetition, family) with the true value, the paper's own bound and one column per estimator. The one-run audits are skipped, their bounds being in `one_run_audits/`.
 
+You can generate the tables present in the paper with:
+```bash
+python -m selection_bias.utils.table_results   # ->  results/tables/*.tex
+```
+
+
+## 4. Citation
+If you use this code or build on our results, please cite our paper:
+
+```bibtex
+@inproceedings{dorseuil2027ReliableEstimation,
+    title = {Reliable Estimation of Differential Privacy under Selection Bias},
+    author = {Dorseuil, Valentin and Annamalai, Meenatchi Sundaram Muthu Selva and Atif, Jamal and Cappé, Olivier and Papernot, Nicolas},
+    year = {2027},
+    booktitle = {IEEE Conference on Secure and Trustworthy Machine Learning (SaTML)},
+    url = {https://arxiv.org/abs/2610.27021},
+}
+```
