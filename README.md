@@ -1,10 +1,17 @@
 # Reliable Estimation of Differential Privacy under Selection Bias
 
-**Valentin Dorseuil, Meenatchi Sundaram Muthu Selva Annamalai, Jamal Atif, Olivier Cappé, Nicolas Papernot**
+Official code for the paper:
 
-*IEEE Conference on Secure and Trustworthy Machine Learning (SaTML), 2027* | [Paper](https://arxiv.org/abs/2610.27021)
+> **Reliable Estimation of Differential Privacy under Selection Bias**\
+> *Valentin Dorseuil, Meenatchi Sundaram Muthu Selva Annamalai, Jamal Atif, Olivier Cappé, Nicolas Papernot*\
+> IEEE Conference on Secure and Trustworthy Machine Learning (SaTML), 2027\
+> Paper: https://arxiv.org/abs/2610.27021
 
-This is the official code for the paper.
+<p align="center">
+  <img src="assets/selection_bias.png" width="300" alt="Lower bounds from 10,000 audits, with different threshold selection methods.">
+</p>
+<p align="center"><em>
+Lower bound / true value over 10,000 simulated audits. Without correction (Max), up to 13% of the bounds exceed the true value.</em></p>
 
 The repository has three parts: a simulation that measures the coverage of several estimators on a mechanism whose true parameter is known, the re-run of six published audits, which saves their attack scores, and the re-estimation of their lower bounds on these scores with corrected estimators.
 
