@@ -2,7 +2,7 @@
 
 Code for the paper, anonymized for review.
 
-The repository has three parts: a simulation that measures the coverage of several estimators on a mechanism whose true parameter is known, the re-run of six published audits, which saves their attack scores, and the re-estimation of their lower ounds on these scores with corrected estimators.
+The repository has three parts: a simulation that measures the coverage of several estimators on a mechanism whose true parameter is known, the re-run of six published audits, which saves their attack scores, and the re-estimation of their lower bounds on these scores with corrected estimators.
 
 ## Setup
 ```bash
@@ -48,10 +48,9 @@ To be fast to run the script is implemented with `N_TRIALS = 100`, while the res
     python -m selection_bias.papers_experiments.cebere2025
     # ->  results/experiments/scores/<paper>/<setting>.parquet
 ```
-Each script re-implements the protocol of one paper, as described in the appendix of ours: it trains the models,
-computes the attack scores and the lower bound with the paper's own estimator, and saves the scores so that the
-other estimators can be run on them afterwards. `jagielski2020`, `nasr2023` and `steinke2023` need a GPU, the
-others run on CPU.
+Each script re-implements the protocol of one paper, as described in the appendix of ours: it trains the models, computes the attack scores and the lower bound with the paper's own estimator, and saves the scores so that the other estimators can be run on them afterwards. `jagielski2020`, `nasr2023` and `steinke2023` need a GPU, the others run on CPU.
+
+The datasets are automatically downloaded in a `data` folder.
 
 
 ### Score files
