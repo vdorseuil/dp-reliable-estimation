@@ -9,7 +9,7 @@ data/
 src/selection_bias/papers_experiments/nasr2023_accuracy.py
 src/selection_bias/utils/table_results.py
 logs/*
-jean_zay/*
+scripts/*
 results/*
 
 test.ipynb

@@ -1,11 +1,14 @@
 # Reliable Estimation of Differential Privacy under Selection Bias
 
-Official code for the paper:
+Official repository for the paper:
 
 > **Reliable Estimation of Differential Privacy under Selection Bias**\
 > *Valentin Dorseuil, Meenatchi Sundaram Muthu Selva Annamalai, Jamal Atif, Olivier Cappé, Nicolas Papernot*\
 > IEEE Conference on Secure and Trustworthy Machine Learning (SaTML), 2027\
 > Paper: https://arxiv.org/abs/2610.27021
+
+
+Privacy audits often choose the attack threshold on the same scores used to compute the lower bound. This selection bias makes the lower bound invalid without correction and can push it above the true privacy parameter.
 
 <p align="center">
   <img src="assets/selection_bias.png" width="300" alt="Lower bounds from 10,000 audits, with different threshold selection methods.">
@@ -13,7 +16,11 @@ Official code for the paper:
 <p align="center"><em>
 Lower bound / true value over 10,000 simulated audits. Without correction (Max), up to 13% of the bounds exceed the true value.</em></p>
 
-The repository has three parts: a simulation that measures the coverage of several estimators on a mechanism whose true parameter is known, the re-run of six published audits, which saves their attack scores, and the re-estimation of their lower bounds on these scores with corrected estimators.
+This repository contains all the experiments presented in the paper. It has three parts:
+
+1. A simulation that measures the coverage of several estimators on a mechanism whose true privacy parameter is known.
+2. A re-run of six published audits, saving their attack scores.
+3. A re-estimation of the audits' lower bounds from these scores, using corrected estimators.
 
 ## Setup
 ```bash
@@ -109,3 +116,6 @@ If you use this code or build on our results, please cite our paper:
     url = {https://arxiv.org/abs/2610.27021},
 }
 ```
+
+## 5. License
+This code is released under the [MIT License](LICENSE).
