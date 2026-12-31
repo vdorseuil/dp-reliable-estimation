@@ -57,10 +57,7 @@ def logits(params, x):
     return torch.relu(x @ W1 + b1[:, None, :]) @ W2 + b2[:, None, :]
 
 def clipped_gradient_sum(params, x, y):
-    """Sum over the batch of the per-example gradients clipped to CLIP_NORM, without forming them: the gradient of
-    example i w.r.t. a weight matrix is the outer product a_i d_i^T (a_i = input of the layer, d_i = derivative of the
-    loss w.r.t. its output), of norm |a_i| |d_i|; with the bias, the layer's block has norm sqrt(|a_i|^2 + 1) |d_i|.
-    The clipped sum is then a^T (c d) with c_i = min(1, C / norm_i)."""
+    """Sum over the batch of the per-example gradients clipped to CLIP_NORM, without forming them."""
     W1, b1, W2, b2 = params
     pre = x @ W1 + b1[:, None, :]
     h = torch.relu(pre)
