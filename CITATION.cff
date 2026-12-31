@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code or build on our results, please cite our paper."
+title: "Reliable Estimation of Differential Privacy under Selection Bias"
+type: software
+license: MIT
+repository-code: "https://github.com/vdorseuil/mia_conversion_satml"
+authors: &authors
+  - family-names: Dorseuil
+    given-names: Valentin
+  - family-names: Annamalai
+    given-names: Meenatchi Sundaram Muthu Selva
+  - family-names: Atif
+    given-names: Jamal
+  - family-names: Cappé
+    given-names: Olivier
+  - family-names: Papernot
+    given-names: Nicolas
+preferred-citation:
+  type: conference-paper
+  title: "Reliable Estimation of Differential Privacy under Selection Bias"
+  authors: *authors
+  collection-title: "IEEE Conference on Secure and Trustworthy Machine Learning (SaTML)"
+  year: 2027
+  url: "https://arxiv.org/abs/2610.27021"
