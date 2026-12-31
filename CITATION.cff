@@ -3,7 +3,7 @@ message: "If you use this code or build on our results, please cite our paper."
 title: "Reliable Estimation of Differential Privacy under Selection Bias"
 type: software
 license: MIT
-repository-code: "https://github.com/vdorseuil/mia_conversion_satml"
+repository-code: "https://github.com/vdorseuil/dp-reliable-estimation"
 authors: &authors
   - family-names: Dorseuil
     given-names: Valentin
